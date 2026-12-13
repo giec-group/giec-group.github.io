@@ -43,11 +43,18 @@
   .theme-toggle:hover{background:var(--link-hover-bg)}
   .hero{padding:6rem 0 5rem 0}
   .hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:3rem;align-items:center}
-  .kicker{font-size:.95rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
-  h1{font-size:clamp(2.6rem,6vw,4rem);line-height:1.05;font-weight:100;letter-spacing:-0.02em;color:var(--heading);margin:0 0 1.5rem}
-  .hero-statement{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.2;font-weight:500;letter-spacing:-0.01em;color:var(--heading);margin:0 0 1.25rem}
-  .hero-subtitle{font-size:1.3rem;font-weight:400;line-height:1.6;color:var(--muted);margin:0 0 1.75rem}
-  .hero-subtitle strong{color:var(--heading);font-weight:600}
+  .kicker{font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin:0 0 1.1rem}
+  h1{font-size:clamp(2.2rem,4.2vw,3.2rem);line-height:1.12;font-weight:300;letter-spacing:-0.015em;color:var(--heading);margin:0 0 1.25rem}
+  .hero-title{margin:0 0 1.6rem}
+  .hero-title .acro{display:block;font-size:clamp(3.2rem,7vw,5rem);font-weight:300;line-height:1;letter-spacing:.04em;color:var(--heading)}
+  .hero-title .expansion{display:block;margin-top:.5rem;font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:600;line-height:1.35;letter-spacing:.01em;color:var(--heading)}
+  .hero-title .expansion b{font-weight:inherit;color:inherit}
+  .hero-statement{position:relative;font-size:clamp(1.15rem,1.8vw,1.35rem);line-height:1.5;font-weight:400;color:var(--heading);margin:0 0 1.5rem;padding-left:1.1rem;border-left:3px solid #c3d2e8}
+  [data-theme="dark"] .hero-statement{border-left-color:#3b4658}
+  .hero-statement .accent{display:block;color:#4b6587}
+  [data-theme="dark"] .hero-statement .accent{color:#a3b5cf}
+  .hero-subtitle{font-size:1.15rem;font-weight:400;line-height:1.65;color:var(--muted);margin:0 0 2rem;max-width:34em}
+  .hero-subtitle a{text-decoration:none}
   .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
   .hero-graphic figure{margin:0}
   .hero-graphic svg{width:100%;height:auto;display:block}
@@ -55,11 +62,14 @@
   .hero-graphic figcaption{text-align:right;font-size:.95rem;color:var(--muted);margin-top:.5rem}
   .btn{display:inline-block;font-weight:600;padding:.55rem 1.35rem;border-radius:999px;text-decoration:none;font-size:1.05rem;line-height:1.4}
   .btn:hover{background:var(--link-hover-bg)}
-  .btn-primary{background:var(--primary);color:#ffffff}
-  [data-theme="dark"] .btn-primary{color:#001b3d}
-  .btn-primary:hover{background:var(--primary);opacity:.9}
-  .btn-secondary{background:transparent;border:1px solid var(--btn-outline);color:var(--primary)}
-  .btn-secondary:hover{background:var(--link-hover-bg)}
+  .btn-primary{background:#1b1d21;color:#ffffff;border:1px solid #1b1d21}
+  [data-theme="dark"] .btn-primary{background:#e8e9ee;border-color:#e8e9ee;color:#111318}
+  .btn-primary:hover{background:#1b1d21;opacity:.85}
+  [data-theme="dark"] .btn-primary:hover{background:#e8e9ee}
+  .btn-secondary{background:transparent;border:1px solid #1b1d21;color:#1b1d21}
+  [data-theme="dark"] .btn-secondary{border-color:#e8e9ee;color:#e8e9ee}
+  .btn-secondary:hover{background:rgba(27,29,33,.06)}
+  [data-theme="dark"] .btn-secondary:hover{background:rgba(232,233,238,.08)}
   main section{padding:3rem 0;background:var(--bg);border-top:1px solid var(--divider);scroll-margin-top:90px}
   section.hero-wrap{border-top:none}
   h2{font-size:clamp(2rem,5vw,2.75rem);line-height:1.05;font-weight:100;letter-spacing:-0.02em;color:var(--heading);margin:0 0 .75rem}
@@ -86,7 +96,7 @@
   .search input{font-family:inherit;font-size:1rem;padding:.55rem 1.35rem;border:1px solid var(--btn-outline);border-radius:999px;min-width:min(420px,100%);background:var(--surface);color:var(--text)}
   .count{color:var(--muted);font-size:.95rem}
   .note{font-size:.95rem;color:var(--muted);background:var(--highlight-fill);border:1px solid var(--card-border);border-radius:12px;padding:.9rem 1.1rem;margin-top:1.25rem}
-  .pubs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+  .pubs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.5rem}
   .pub-card{background:var(--highlight-fill);border:1px solid var(--card-border);border-radius:12px;padding:1.2rem 1.25rem;min-height:110px}
   .pub-card .pub-date{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600;margin-bottom:.5rem}
   .pub-card h3{margin:0 0 .5rem;font-size:1.05rem;font-weight:700;line-height:1.45;color:var(--link)}
@@ -140,10 +150,9 @@
 <section class="hero-wrap" id="inicio" aria-labelledby="titulo-inicio">
     <div class="container hero-grid">
       <div>
-        <p class="kicker">Departamento de Ciencias de la Tierra y de la Construcción — ESPE</p>
-        <h1 id="titulo-inicio">Grupo de Investigación en Estructuras y Construcciones</h1>
-        <p class="hero-statement">Investigamos el desempeño sísmico de las estructuras.</p>
-        <p class="hero-subtitle">Análisis no lineal, fragilidad y pérdidas, monitoreo de salud estructural, evaluación de vulnerabilidad, hormigón armado, BIM, geotecnia y materiales de construcción. <strong>ESPE — Universidad de las Fuerzas Armadas</strong> · 14 miembros investigadores · <strong>@giec_espe</strong></p>
+        <h1 id="titulo-inicio" class="hero-title"><span class="acro">GIEC</span><span class="expansion"><b>G</b>rupo de <b>I</b>nvestigación en <b>E</b>structuras y <b>C</b>onstrucciones</span></h1>
+        <p class="hero-statement">Estudiamos cómo responden las estructuras del Ecuador ante los sismos, del diseño por desempeño al monitoreo estructural.</p>
+        <p class="hero-subtitle">Coordinado por <a href="people.html#ana-gabriela-haro">Ana Gabriela Haro, Ph.D.</a>, Departamento de Ciencias de la Tierra y de la Construcción, Universidad de las Fuerzas Armadas ESPE.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="people.html">Conocer al grupo</a>
           <a class="btn btn-secondary" href="research.html">Explorar la investigación</a>
@@ -261,10 +270,10 @@
       <h2 id="titulo-publicaciones">Publicaciones destacadas</h2>
       <p class="lede">Una selección de las publicaciones recientes del grupo.</p>
       <div class="pubs-grid">
-<article class="pub-card"><span class="pub-date">2026</span><h3>Analytical and empirical loss functions for buildings under an Earthquake</h3><p>In Proceedings of the 16th International Conference on Earthquake Engineering.</p><p class="authors">Antonio Cando</p></article>
-<article class="pub-card"><span class="pub-date">2025</span><h3>La Simulación como estrategia de aprendizaje en gestión de riesgos</h3><p>Revista REDER.</p><p class="authors">Fabiana Cunalata</p></article>
-<article class="pub-card"><span class="pub-date">2024</span><h3>A Method for Predicting the Probability of Failure of Tall Buildings Under Earthquakes</h3><p>In: Proceedings of the 16th International Conference on Earthquake Engineering.</p><p class="authors">Antonio Cando</p></article>
-<article class="pub-card"><span class="pub-date">2026</span><h3><a href="https://link.springer.com/chapter/10.1007/978-3-032-19845-7_9">Analysis of the Behavior of HSS Column Connections and IPE Beams with Internal Continuity Plates Compared to Prequalified BFP Connections in Moment Frames Under Seismic Loads Using the Finite Element Method (FEM)</a></h3><p>Emerging Research in Intelligent Systems, CIT 2025, Lecture Notes in Networks and Systems, vol. 1880. Springer. DOI: 10.1007/978-3-032-19845-7_9</p><p class="authors">Sánchez, Manuel; Guamán, Mauricio</p></article>
+<article class="pub-card"><span class="pub-date">2026</span><h3><a href="https://doi.org/10.3390/buildings16234888">Probabilistic Collapse Assessment of Steel Frames Retrofitted with TADAS Dampers in the Ecuadorian Seismic Context Using FEMA P695</a></h3><p>Buildings, 16(23), 4888.</p><p class="authors">Chicaiza-Fuentes, J. Patricio; Chiquin-Reinoso, Dayana L.; Haro-Báez, Ana Gabriela</p></article>
+<article class="pub-card"><span class="pub-date">2026</span><h3><a href="https://doi.org/10.1007/978-3-032-19845-7_9">Analysis of the Behavior of HSS Column Connections and IPE Beams with Internal Continuity Plates Compared to Prequalified BFP Connections in Moment Frames Under Seismic Loads Using the Finite Element Method (FEM)</a></h3><p>Emerging Research in Intelligent Systems (CIT 2025), Lecture Notes in Networks and Systems, vol. 1880.</p><p class="authors">Sánchez, Manuel; Guamán, Mauricio</p></article>
+<article class="pub-card"><span class="pub-date">2025</span><h3><a href="https://doi.org/10.1016/j.rineng.2025.106114">Assessment of multi-hazard risks and vulnerability for energy systems in the Galapagos Islands using fragility curves</a></h3><p>Results in Engineering, 27, 106114.</p><p class="authors">Chicaiza-Fuentes, J. Patricio; Haro-Báez, Ana Gabriela; Arcos-Avilés, D.</p></article>
+<article class="pub-card"><span class="pub-date">2024</span><h3><a href="https://doi.org/10.3390/buildings14103158">Probabilistic Loss Assessment for the Typology of Non-Ductile Reinforced Concrete Structures with Flat Slabs, Embedded Beams, and Unreinforced Infill Masonry</a></h3><p>Buildings, 14(10), 3158.</p><p class="authors">Guamán-Naranjo, Mauricio; Poveda-Hinojosa, José; Haro-Báez, Ana Gabriela</p></article>
       </div>
       <div class="cta-centre"><a class="btn btn-primary" href="publications.html">Ver todas las publicaciones</a></div>
     </div>

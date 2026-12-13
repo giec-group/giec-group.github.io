@@ -54,11 +54,14 @@
   .hero-graphic figcaption{text-align:right;font-size:.95rem;color:var(--muted);margin-top:.5rem}
   .btn{display:inline-block;font-weight:600;padding:.55rem 1.35rem;border-radius:999px;text-decoration:none;font-size:1.05rem;line-height:1.4}
   .btn:hover{background:var(--link-hover-bg)}
-  .btn-primary{background:var(--primary);color:#ffffff}
-  [data-theme="dark"] .btn-primary{color:#001b3d}
-  .btn-primary:hover{background:var(--primary);opacity:.9}
-  .btn-secondary{background:transparent;border:1px solid var(--btn-outline);color:var(--primary)}
-  .btn-secondary:hover{background:var(--link-hover-bg)}
+  .btn-primary{background:#1b1d21;color:#ffffff;border:1px solid #1b1d21}
+  [data-theme="dark"] .btn-primary{background:#e8e9ee;border-color:#e8e9ee;color:#111318}
+  .btn-primary:hover{background:#1b1d21;opacity:.85}
+  [data-theme="dark"] .btn-primary:hover{background:#e8e9ee}
+  .btn-secondary{background:transparent;border:1px solid #1b1d21;color:#1b1d21}
+  [data-theme="dark"] .btn-secondary{border-color:#e8e9ee;color:#e8e9ee}
+  .btn-secondary:hover{background:rgba(27,29,33,.06)}
+  [data-theme="dark"] .btn-secondary:hover{background:rgba(232,233,238,.08)}
   main section{padding:3rem 0;background:var(--bg);border-top:1px solid var(--divider);scroll-margin-top:90px}
   section.hero-wrap{border-top:none}
   h2{font-size:clamp(2rem,5vw,2.75rem);line-height:1.05;font-weight:100;letter-spacing:-0.02em;color:var(--heading);margin:0 0 .75rem}

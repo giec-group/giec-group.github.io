@@ -54,11 +54,14 @@
   .hero-graphic figcaption{text-align:right;font-size:.95rem;color:var(--muted);margin-top:.5rem}
   .btn{display:inline-block;font-weight:600;padding:.55rem 1.35rem;border-radius:999px;text-decoration:none;font-size:1.05rem;line-height:1.4}
   .btn:hover{background:var(--link-hover-bg)}
-  .btn-primary{background:var(--primary);color:#ffffff}
-  [data-theme="dark"] .btn-primary{color:#001b3d}
-  .btn-primary:hover{background:var(--primary);opacity:.9}
-  .btn-secondary{background:transparent;border:1px solid var(--btn-outline);color:var(--primary)}
-  .btn-secondary:hover{background:var(--link-hover-bg)}
+  .btn-primary{background:#1b1d21;color:#ffffff;border:1px solid #1b1d21}
+  [data-theme="dark"] .btn-primary{background:#e8e9ee;border-color:#e8e9ee;color:#111318}
+  .btn-primary:hover{background:#1b1d21;opacity:.85}
+  [data-theme="dark"] .btn-primary:hover{background:#e8e9ee}
+  .btn-secondary{background:transparent;border:1px solid #1b1d21;color:#1b1d21}
+  [data-theme="dark"] .btn-secondary{border-color:#e8e9ee;color:#e8e9ee}
+  .btn-secondary:hover{background:rgba(27,29,33,.06)}
+  [data-theme="dark"] .btn-secondary:hover{background:rgba(232,233,238,.08)}
   main section{padding:3rem 0;background:var(--bg);border-top:1px solid var(--divider);scroll-margin-top:90px}
   section.hero-wrap{border-top:none}
   h2{font-size:clamp(2rem,5vw,2.75rem);line-height:1.05;font-weight:100;letter-spacing:-0.02em;color:var(--heading);margin:0 0 .75rem}
@@ -125,7 +128,8 @@
   .event-poster{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--card-border);box-shadow:0 6px 18px rgba(16,24,40,.10)}
   .event-poster img{display:block;width:100%;height:auto}
   .event-poster:hover{background:transparent;box-shadow:0 10px 26px rgba(16,24,40,.16)}
-  .ev-tag{display:inline-block;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);background:var(--link-hover-bg);border-radius:999px;padding:.15rem .75rem}
+  .ev-tag{display:inline-block;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#1b1d21;border-radius:999px;padding:.15rem .75rem}
+  [data-theme="dark"] .ev-tag{background:#e8e9ee;color:#111318}
   .event h3{font-size:1.7rem;font-weight:500;line-height:1.25;color:var(--heading);margin:.6rem 0 .8rem}
   .ev-meta{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;color:var(--muted);font-size:1.05rem}
   .ev-meta li{display:flex;align-items:center;gap:.4rem}
@@ -137,6 +141,10 @@
   .ev-time{font-weight:600;color:var(--heading);margin-right:.5rem}
   .ev-speaker{display:block;color:var(--muted);font-style:italic;font-size:.98rem}
   .ev-org{color:var(--muted);font-size:.98rem}
+  .event-media{display:flex;flex-direction:column;gap:1.25rem}
+  .ev-video-label{margin:0 0 .5rem;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .ev-video-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;overflow:hidden;background:#111}
+  .ev-video-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;background:linear-gradient(160deg,#1f2733,#0f141b);color:#c9ced8;font-size:.95rem}
   @media (max-width:767px){.event{grid-template-columns:1fr}.event-poster{max-width:360px}}
   .pager{display:flex;flex-direction:column;gap:1.25rem;padding:1rem 0 4rem;border-top:1px solid var(--divider);margin-top:1rem;padding-top:2.5rem}
   .pager-card{display:flex;align-items:center;gap:1.1rem;padding:1.1rem 1.5rem;border:1px solid var(--card-border);border-radius:18px;background:#f1f2fa;color:var(--heading);text-decoration:none;transition:border-color .15s,box-shadow .15s}
@@ -178,7 +186,18 @@
 
       <h3 class="ev-group-title">2026</h3>
       <article class="event">
-        <a class="event-poster" href="img/taller-shm.jpeg"><img src="img/taller-shm.jpeg" width="853" height="1280" alt="Afiche del Taller Práctico: Monitoreo de salud estructural en ingeniería sísmica, 24 de noviembre de 2026, Auditorio Bloque A, ESPE" loading="lazy"></a>
+        <div class="event-media">
+          <a class="event-poster" href="img/taller-shm.jpeg"><img src="img/taller-shm.jpeg" width="853" height="1280" alt="Afiche del Taller Práctico: Monitoreo de salud estructural en ingeniería sísmica, 24 de noviembre de 2026, Auditorio Bloque A, ESPE" loading="lazy"></a>
+          <div class="ev-video">
+            <p class="ev-video-label">Grabación</p>
+            <!-- Para publicar el video real, reemplaza el <div class="ev-video-frame">…</div> por:
+                 <iframe class="ev-video-frame" src="https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO" title="Grabación del taller de SHM" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe> -->
+            <div class="ev-video-frame ev-video-placeholder" role="img" aria-label="Espacio reservado para la grabación del taller en YouTube">
+              <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#e62117"/><path d="M27 34V14l18 10z" fill="#fff"/></svg>
+              <span>Video referencial</span>
+            </div>
+          </div>
+        </div>
         <div>
           <span class="ev-tag">Taller</span>
           <h3>Taller práctico: Monitoreo de salud estructural en ingeniería sísmica</h3>
