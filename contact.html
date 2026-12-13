@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contacto | GIEC — ESPE</title>
-<meta name="description" content="GIEC — Grupo de Investigación en Estructuras y Construcciones, Departamento de Ciencias de la Tierra y de la Construcción, ESPE — Universidad de las Fuerzas Armadas. 14 docentes investigadores.">
+<meta name="description" content="GIEC — Grupo de Investigación en Estructuras y Construcciones, Departamento de Ciencias de la Tierra y de la Construcción, ESPE — Universidad de las Fuerzas Armadas. 14 miembros investigadores.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@100;300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
   .header-inner{max-width:1170px;margin:0 auto;padding:.5rem 1rem;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
   .brand{display:flex;align-items:center;font-size:1.35rem;font-weight:700;letter-spacing:-0.01em;color:var(--heading);text-decoration:none}
   .brand:hover{background:transparent}
-  .brand svg{margin-right:.6rem;flex:0 0 auto}
+  .brand-logo{flex:0 0 auto;border-radius:50%;display:block}
   nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25rem}
   nav a{font-size:1.05rem;font-weight:500;letter-spacing:-0.01em;color:var(--nav-text);text-decoration:none;padding:.25rem .1rem}
   nav a:hover{background:var(--link-hover-bg)}
@@ -107,6 +107,17 @@
   }
 
   nav a.active{color:var(--primary);font-weight:700}
+  nav .has-sub{position:relative;display:flex;align-items:center;gap:.1rem}
+  nav .sub-toggle{background:transparent;border:0;padding:.25rem;cursor:pointer;color:var(--nav-text);display:inline-flex;align-items:center;border-radius:6px}
+  nav .sub-toggle:hover{background:var(--link-hover-bg)}
+  nav .sub-toggle svg{transition:transform .15s}
+  nav .has-sub.open .sub-toggle svg{transform:rotate(180deg)}
+  nav ul.sub{display:none;position:absolute;top:100%;left:-.6rem;min-width:13rem;margin-top:.35rem;padding:.4rem;background:var(--surface);border:1px solid var(--nav-border);border-radius:14px;box-shadow:0 8px 24px rgba(16,24,40,.12);flex-direction:column;align-items:stretch;gap:0;z-index:30}
+  nav .has-sub::after{content:"";position:absolute;left:0;right:0;top:100%;height:.5rem}
+  nav .has-sub.open ul.sub{display:flex}
+  @media (hover:hover){nav .has-sub:hover ul.sub{display:flex}}
+  nav ul.sub a{display:block;padding:.55rem .9rem;border-radius:10px;white-space:nowrap}
+  section[id]{scroll-margin-top:90px}
 </style>
 </head>
 <body>
@@ -114,12 +125,11 @@
 <header class="site">
   <div class="header-inner">
     <a class="brand" href="index.html" aria-label="GIEC — Inicio">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" fill="none" stroke="#313131" stroke-width="2.5"/><path d="M8 22 V8 h9 M8 15 h7 M17 8 v7" fill="none" stroke="#005db7" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="22" r="2.5" fill="#005db7"/></svg>
-      GIEC
+      <img src="Logo.jpeg" width="40" height="40" alt="" class="brand-logo">
     </a>
     <nav aria-label="Navegación principal">
       <ul>
-        <li><a href="index.html">Inicio</a></li><li><a href="research.html">Investigación</a></li><li><a href="people.html">Personas</a></li><li><a href="publications.html">Publicaciones</a></li><li><a href="contact.html" class="active" aria-current="page">Contacto</a></li>
+        <li><a href="index.html">Inicio</a></li><li><a href="research.html">Investigación</a></li><li class="has-sub"><a href="people.html">Personas</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-personas" aria-label="Mostrar subsecciones de Personas"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="sub" id="sub-personas"><li><a href="people.html">Miembros</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="positions.html">Posiciones abiertas</a></li></ul></li><li><a href="publications.html">Publicaciones</a></li><li><a href="events.html">Divulgación</a></li><li><a href="contact.html" class="active" aria-current="page">Contacto</a></li>
         <li><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></li>
       </ul>
     </nav>
@@ -162,5 +172,17 @@
 })();
 </script>
 
+<script>
+(function(){
+  var li=document.querySelector('nav .has-sub'); if(!li) return;
+  var btn=li.querySelector('.sub-toggle');
+  function set(open){ li.classList.toggle('open',open); btn.setAttribute('aria-expanded',open); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); set(!li.classList.contains('open')); });
+  document.addEventListener('click',function(e){ if(!li.contains(e.target)) set(false); });
+  li.addEventListener('keydown',function(e){ if(e.key==='Escape'){ set(false); btn.focus(); } });
+  li.addEventListener('focusout',function(e){ if(!li.contains(e.relatedTarget)) set(false); });
+  li.querySelectorAll('.sub a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+})();
+</script>
 </body>
 </html>

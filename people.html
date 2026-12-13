@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Personas | GIEC — ESPE</title>
-<meta name="description" content="GIEC — Grupo de Investigación en Estructuras y Construcciones, Departamento de Ciencias de la Tierra y de la Construcción, ESPE — Universidad de las Fuerzas Armadas. 14 docentes investigadores.">
+<title>Miembros | GIEC — ESPE</title>
+<meta name="description" content="GIEC — Grupo de Investigación en Estructuras y Construcciones, Departamento de Ciencias de la Tierra y de la Construcción, ESPE — Universidad de las Fuerzas Armadas. 14 miembros investigadores.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@100;300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
   .header-inner{max-width:1170px;margin:0 auto;padding:.5rem 1rem;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
   .brand{display:flex;align-items:center;font-size:1.35rem;font-weight:700;letter-spacing:-0.01em;color:var(--heading);text-decoration:none}
   .brand:hover{background:transparent}
-  .brand svg{margin-right:.6rem;flex:0 0 auto}
+  .brand-logo{flex:0 0 auto;border-radius:50%;display:block}
   nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25rem}
   nav a{font-size:1.05rem;font-weight:500;letter-spacing:-0.01em;color:var(--nav-text);text-decoration:none;padding:.25rem .1rem}
   nav a:hover{background:var(--link-hover-bg)}
@@ -73,16 +73,36 @@
   .pillar p{margin:.4rem 0;color:var(--muted);font-size:1rem;line-height:1.55}
   .cta-centre{text-align:center;margin-top:2rem}
   .people-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
-  .person{background:var(--highlight-fill);border:1px solid var(--card-border);border-radius:12px;padding:1.2rem 1.25rem;min-height:110px}
-  .person h3{margin:0 0 .35rem;font-size:1.05rem;font-weight:700;line-height:1.45;color:var(--link)}
-  .person .role{font-weight:600;color:var(--heading);font-size:1rem;line-height:1.5;margin:.2rem 0 .5rem}
-  .person p{margin:.45rem 0;font-size:.98rem;line-height:1.55;color:var(--text)}
-  .person .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:.8rem 0 .15rem}
-  .person .edu-line{display:block;margin:.15rem 0}
-  .person a{word-break:break-word}
-  .search{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
-  .search label{font-weight:600;color:var(--heading)}
-  .search input{font-family:inherit;font-size:1rem;padding:.55rem 1.35rem;border:1px solid var(--btn-outline);border-radius:999px;min-width:min(420px,100%);background:var(--surface);color:var(--text)}
+  .person{background:var(--highlight-fill);border:1px solid var(--card-border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:center}
+  .person-photo{position:relative;aspect-ratio:4/3.6;background:linear-gradient(160deg,#dfe6f3,#c8d4ea);display:flex;align-items:center;justify-content:center}
+  [data-theme="dark"] .person-photo{background:linear-gradient(160deg,#252a33,#1c2029)}
+  .person-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+  .person-initials{font-size:3.4rem;font-weight:300;letter-spacing:.04em;color:var(--primary);opacity:.75}
+  .person-body{padding:1.1rem 1.25rem 1.3rem;display:flex;flex-direction:column;align-items:center;flex:1}
+  .person h3{margin:0 0 .3rem;font-size:1.45rem;font-weight:500;line-height:1.25}
+  .person-open{background:none;border:0;padding:0;font:inherit;color:var(--link);cursor:pointer;text-align:center}
+  .person-open:hover{text-decoration:underline;text-underline-offset:3px}
+  .person .role{color:var(--muted);font-size:1rem;line-height:1.4;margin:0 0 .6rem}
+  .person p{margin:.45rem 0;font-size:1.02rem;line-height:1.5;color:var(--text)}
+  .person .summary{margin:0 0 .9rem}
+  .person-links{list-style:none;margin:auto 0 0;padding:0;display:flex;gap:.6rem;justify-content:center}
+  .person-links a{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:10px;background:var(--primary);color:#fff}
+  [data-theme="dark"] .person-links a{color:#001b3d}
+  .person-links a:hover{opacity:.85;background:var(--primary)}
+  .person-dialog{max-width:46rem;max-height:calc(100vh - 2rem);overflow:auto;width:calc(100% - 2rem);border:1px solid var(--card-border);border-radius:18px;padding:0;background:var(--surface);color:var(--text)}
+  .person-dialog::backdrop{background:rgba(10,14,22,.55)}
+  .person-dialog .dlg-head{display:flex;gap:1.25rem;align-items:center;padding:1.5rem 1.5rem 1rem;border-bottom:1px solid var(--divider)}
+  .person-dialog .dlg-photo{width:96px;height:96px;flex:0 0 auto;border-radius:50%;overflow:hidden;aspect-ratio:auto}
+  .person-dialog .dlg-photo .person-initials{font-size:2rem}
+  .person-dialog h3{margin:0;font-size:1.6rem;font-weight:500;color:var(--link);line-height:1.2}
+  .person-dialog .role{margin:.3rem 0 0;color:var(--muted)}
+  .person-dialog .dlg-body{padding:.5rem 1.5rem 1.5rem}
+  .person-dialog .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:1.1rem 0 .2rem}
+  .person-dialog p{margin:.3rem 0;line-height:1.55}
+  .person-dialog .edu-line{display:block;margin:.2rem 0}
+  .person-dialog a{word-break:break-word}
+  .dlg-close{position:absolute;top:.75rem;right:.75rem;width:2.2rem;height:2.2rem;border-radius:999px;border:1px solid var(--btn-outline);background:var(--surface);color:var(--nav-text);cursor:pointer;font-size:1.2rem;line-height:1}
+  .dlg-close:hover{background:var(--link-hover-bg)}
   .count{color:var(--muted);font-size:.95rem}
   .note{font-size:.95rem;color:var(--muted);background:var(--highlight-fill);border:1px solid var(--card-border);border-radius:12px;padding:.9rem 1.1rem;margin-top:1.25rem}
   .pubs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
@@ -107,6 +127,31 @@
   }
 
   nav a.active{color:var(--primary);font-weight:700}
+  nav .has-sub{position:relative;display:flex;align-items:center;gap:.1rem}
+  nav .sub-toggle{background:transparent;border:0;padding:.25rem;cursor:pointer;color:var(--nav-text);display:inline-flex;align-items:center;border-radius:6px}
+  nav .sub-toggle:hover{background:var(--link-hover-bg)}
+  nav .sub-toggle svg{transition:transform .15s}
+  nav .has-sub.open .sub-toggle svg{transform:rotate(180deg)}
+  nav ul.sub{display:none;position:absolute;top:100%;left:-.6rem;min-width:13rem;margin-top:.35rem;padding:.4rem;background:var(--surface);border:1px solid var(--nav-border);border-radius:14px;box-shadow:0 8px 24px rgba(16,24,40,.12);flex-direction:column;align-items:stretch;gap:0;z-index:30}
+  nav .has-sub::after{content:"";position:absolute;left:0;right:0;top:100%;height:.5rem}
+  nav .has-sub.open ul.sub{display:flex}
+  @media (hover:hover){nav .has-sub:hover ul.sub{display:flex}}
+  nav ul.sub a{display:block;padding:.55rem .9rem;border-radius:10px;white-space:nowrap}
+  section[id]{scroll-margin-top:90px}
+  .pager{display:flex;flex-direction:column;gap:1.25rem;padding:1rem 0 4rem;border-top:1px solid var(--divider);margin-top:1rem;padding-top:2.5rem}
+  .pager-card{display:flex;align-items:center;gap:1.1rem;padding:1.1rem 1.5rem;border:1px solid var(--card-border);border-radius:18px;background:#f1f2fa;color:var(--heading);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+  [data-theme="dark"] .pager-card{background:#1b1e24}
+  .pager-card:hover{background:#f1f2fa;border-color:var(--primary);box-shadow:0 4px 14px rgba(16,24,40,.08)}
+  [data-theme="dark"] .pager-card:hover{background:#1b1e24}
+  .pager-card.prev .pager-text{margin-left:auto;text-align:right}
+  .pager-card.next .pager-text{margin-right:auto}
+  .pager-text{display:flex;flex-direction:column;line-height:1.3}
+  .pager-title{font-size:1.35rem;font-weight:500}
+  .pager-desc{font-size:1.05rem;color:var(--muted)}
+  .pager-icon{color:var(--primary);display:inline-flex;flex:0 0 auto}
+  .pager-arrow{color:var(--muted);flex:0 0 auto;transition:transform .15s}
+  .pager-card.prev:hover .pager-arrow{transform:translateX(-3px)}
+  .pager-card.next:hover .pager-arrow{transform:translateX(3px)}
 </style>
 </head>
 <body>
@@ -114,12 +159,11 @@
 <header class="site">
   <div class="header-inner">
     <a class="brand" href="index.html" aria-label="GIEC — Inicio">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" fill="none" stroke="#313131" stroke-width="2.5"/><path d="M8 22 V8 h9 M8 15 h7 M17 8 v7" fill="none" stroke="#005db7" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="22" r="2.5" fill="#005db7"/></svg>
-      GIEC
+      <img src="Logo.jpeg" width="40" height="40" alt="" class="brand-logo">
     </a>
     <nav aria-label="Navegación principal">
       <ul>
-        <li><a href="index.html">Inicio</a></li><li><a href="research.html">Investigación</a></li><li><a href="people.html" class="active" aria-current="page">Personas</a></li><li><a href="publications.html">Publicaciones</a></li><li><a href="contact.html">Contacto</a></li>
+        <li><a href="index.html">Inicio</a></li><li><a href="research.html">Investigación</a></li><li class="has-sub"><a href="people.html" class="active" aria-current="page">Personas</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-personas" aria-label="Mostrar subsecciones de Personas"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="sub" id="sub-personas"><li><a href="people.html">Miembros</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="positions.html">Posiciones abiertas</a></li></ul></li><li><a href="publications.html">Publicaciones</a></li><li><a href="events.html">Divulgación</a></li><li><a href="contact.html">Contacto</a></li>
         <li><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></li>
       </ul>
     </nav>
@@ -127,183 +171,257 @@
 </header>
 <main id="contenido">
 
-  <section aria-labelledby="titulo-personas">
+  <section id="miembros" aria-labelledby="titulo-personas">
     <div class="container">
-      <h2 id="titulo-personas">Personas</h2>
-      <p class="lede">14 docentes investigadores del GIEC. Use el buscador para filtrar por nombre o por palabra clave de interés, por ejemplo “fragilidad”, “BIM” o “geotecnia”.</p>
-<div class="search">
-        <label for="buscar-personas">Buscar persona</label>
-        <input type="search" id="buscar-personas" placeholder="Nombre o interés…" autocomplete="off">
-        <span class="count" id="contador-personas" aria-live="polite">Mostrando 14 de 14 personas</span>
-      </div>
-      <p id="sin-resultados" hidden>No se encontró ninguna persona con ese criterio. Pruebe con otro nombre o palabra clave.</p>
+      <h2 id="titulo-personas">Miembros</h2>
+      <p class="lede">14 miembros investigadores del GIEC.</p>
       <div class="people-grid" id="lista-personas">
-<article class="person" data-search="ana gabriela haro diseño evaluación sísmica desempeño resiliencia muros hormigón armado recuperación funcional">
-          <h3>Ana Gabriela Haro, Ph.D.</h3>
-          <p class="role">Coordinadora del GIEC y Coordinadora de Investigación del Departamento de Ciencias de la Tierra y la Construcción (ESPE)</p>
-          <p class="label">Intereses</p>
-          <p>Diseño y evaluación sísmica basados en desempeño y resiliencia; comportamiento no lineal de muros estructurales de hormigón armado; recuperación funcional de edificaciones tras terremotos.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Doctorado 2017 — Ph.D. in Structural Engineering (Civil Engineering), North Carolina State University, Raleigh, NC, USA</span><span class="edu-line">Maestría 2002 — M.Sc. en Ingeniería Civil, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span><span class="edu-line">Pregrado 2002 — Ingeniera Civil, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span></p>
-          <p class="label">Logros</p>
-          <p>Premio Thomas G. Coffey en investigación (NC State). Miembro del EERI desde 2014. Desde 2021 preside el Capítulo de Peligro Sísmico y Diseño Sismorresistente de la NEC y es chair de los capítulos del Eje de Seguridad Estructural (MIDUVI). Conferencista en el Congreso IABSE Ecuador 2025.</p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:agharo@espe.edu.ec">agharo@espe.edu.ec</a><br>ORCID: <a href="https://orcid.org/0000-0002-6415-4653">0000-0002-6415-4653</a></p>
+<article class="person" id="ana-gabriela-haro" data-search="ana gabriela haro diseño evaluación sísmica desempeño resiliencia muros hormigón armado recuperación funcional">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">AH</span><img src="fotos/ana-gabriela-haro.jpg" alt="Foto de Ana Gabriela Haro" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Ana Gabriela Haro, Ph.D.</button></h3>
+            <p class="role">Coordinadora del GIEC y Coordinadora de Investigación del Departamento de Ciencias de la Tierra y la Construcción (ESPE)</p>
+            <p class="summary">Diseño y evaluación sísmica basados en desempeño y resiliencia; comportamiento no lineal de muros estructurales de hormigón armado; recuperación funcional de edificaciones tras terremotos.</p>
+            <ul class="person-links"><li><a href="mailto:agharo@espe.edu.ec" aria-label="Correo de Ana Gabriela Haro" title="agharo@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li><li><a href="https://orcid.org/0000-0002-6415-4653" aria-label="ORCID de Ana Gabriela Haro" title="ORCID 0000-0002-6415-4653"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 10v7M8.3 7.2v.1M11.5 10v7h2.2c2 0 3.3-1.5 3.3-3.5S15.7 10 13.7 10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Doctorado 2017 — Ph.D. in Structural Engineering (Civil Engineering), North Carolina State University, Raleigh, NC, USA</span><span class="edu-line">Maestría 2002 — M.Sc. en Ingeniería Civil, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span><span class="edu-line">Pregrado 2002 — Ingeniera Civil, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span></p>
+            <p class="label">Logros</p>
+            <p>Premio Thomas G. Coffey en investigación (NC State). Miembro del EERI desde 2014. Desde 2021 preside el Capítulo de Peligro Sísmico y Diseño Sismorresistente de la NEC y es chair de los capítulos del Eje de Seguridad Estructural (MIDUVI). Conferencista en el Congreso IABSE Ecuador 2025.</p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:agharo@espe.edu.ec">agharo@espe.edu.ec</a><br>ORCID: <a href="https://orcid.org/0000-0002-6415-4653">0000-0002-6415-4653</a></p>
+          </div>
         </article>
-<article class="person" data-search="pablo caiza análisis no lineal fragilidad sísmica pérdidas económicas">
-          <h3>Pablo Caiza, Ph.D.</h3>
-          <p class="role">Profesor de ingeniería estructural de la carrera de ingeniería civil</p>
-          <p class="label">Intereses</p>
-          <p>Análisis no lineal; fragilidad sísmica; estimación de pérdidas económicas causadas por los sismos en edificios.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Doctorado 2013 — Ph.D. en Ingeniería Sísmica, University of New Mexico, Albuquerque, NM, USA</span><span class="edu-line">Maestría 2002 — M.Sc. en Ingeniería Civil, Universidad de las Fuerzas Armadas ESPE, Sangolquí, Ecuador</span><span class="edu-line">Pregrado 1988 — Ingeniero Civil, Escuela Politécnica Nacional, Quito, Ecuador</span></p>
-          <p class="label">Logros</p>
-          <p>Premio al Mérito Institucional (Colegio de Ingenieros Civiles del Ecuador, 2006). Premio “Ing. Jorge Casares” (Colegio de Ingenieros Civiles del Ecuador, 2006). Profesor universitario desde 1993. Miembro activo del Comité Ecuatoriano de la Construcción (NEC) y del Comité Técnico de Normalización INEN. Conferencista en la Conferencia Mundial de Ingeniería Sísmica (WCEE).</p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:pecaiza1@espe.edu.ec">pecaiza1@espe.edu.ec</a><br>ORCID: <a href="https://orcid.org/0000-0003-1254-0867">0000-0003-1254-0867</a></p>
+<article class="person" id="pablo-caiza" data-search="pablo caiza análisis no lineal fragilidad sísmica pérdidas económicas">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">PC</span><img src="fotos/pablo-caiza.jpg" alt="Foto de Pablo Caiza" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Pablo Caiza, Ph.D.</button></h3>
+            <p class="role">Profesor de ingeniería estructural de la carrera de ingeniería civil</p>
+            <p class="summary">Análisis no lineal; fragilidad sísmica; estimación de pérdidas económicas causadas por los sismos en edificios.</p>
+            <ul class="person-links"><li><a href="mailto:pecaiza1@espe.edu.ec" aria-label="Correo de Pablo Caiza" title="pecaiza1@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li><li><a href="https://orcid.org/0000-0003-1254-0867" aria-label="ORCID de Pablo Caiza" title="ORCID 0000-0003-1254-0867"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 10v7M8.3 7.2v.1M11.5 10v7h2.2c2 0 3.3-1.5 3.3-3.5S15.7 10 13.7 10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Doctorado 2013 — Ph.D. en Ingeniería Sísmica, University of New Mexico, Albuquerque, NM, USA</span><span class="edu-line">Maestría 2002 — M.Sc. en Ingeniería Civil, Universidad de las Fuerzas Armadas ESPE, Sangolquí, Ecuador</span><span class="edu-line">Pregrado 1988 — Ingeniero Civil, Escuela Politécnica Nacional, Quito, Ecuador</span></p>
+            <p class="label">Logros</p>
+            <p>Premio al Mérito Institucional (Colegio de Ingenieros Civiles del Ecuador, 2006). Premio “Ing. Jorge Casares” (Colegio de Ingenieros Civiles del Ecuador, 2006). Profesor universitario desde 1993. Miembro activo del Comité Ecuatoriano de la Construcción (NEC) y del Comité Técnico de Normalización INEN. Conferencista en la Conferencia Mundial de Ingeniería Sísmica (WCEE).</p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:pecaiza1@espe.edu.ec">pecaiza1@espe.edu.ec</a><br>ORCID: <a href="https://orcid.org/0000-0003-1254-0867">0000-0003-1254-0867</a></p>
+          </div>
         </article>
-<article class="person" data-search="antonio cando análisis no lineal fragilidad sísmica pérdidas económicas">
-          <h3>Antonio Cando, Ph.D.</h3>
-          <p class="role">Profesor de ingeniería estructural de la carrera de ingeniería civil</p>
-          <p class="label">Intereses</p>
-          <p>Análisis no lineal; fragilidad sísmica; estimación de pérdidas económicas causadas por los sismos en edificios.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Doctorado 2020 — Doctor en Ciencias de la Ingeniería, Pontificia Universidad Católica de Chile</span><span class="edu-line">Maestría 2001 — Magíster en Ciencias de la Ingeniería, esp. Ingeniería Estructural (MSc), Escuela Politécnica Nacional, Quito, Ecuador</span><span class="edu-line">Pregrado 1998 — Ingeniero Civil, especialización en Estructuras, Escuela Politécnica Nacional, Quito, Ecuador</span></p>
-          <p class="label">Logros</p>
-          <p>Magíster con calificación Suma Cum Laude (EPN, 2001). Reconocimiento a la labor investigativa 2020 (Vicerrectorado de Investigación, ESPE). Reconocimiento del Colegio de Ingenieros Civiles de México por el levantamiento de daños del sismo del 19 de septiembre de 2017.</p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:macando@espe.edu.ec">macando@espe.edu.ec</a></p>
+<article class="person" id="antonio-cando" data-search="antonio cando análisis no lineal fragilidad sísmica pérdidas económicas">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">AC</span><img src="fotos/antonio-cando.jpg" alt="Foto de Antonio Cando" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Antonio Cando, Ph.D.</button></h3>
+            <p class="role">Profesor de ingeniería estructural de la carrera de ingeniería civil</p>
+            <p class="summary">Análisis no lineal; fragilidad sísmica; estimación de pérdidas económicas causadas por los sismos en edificios.</p>
+            <ul class="person-links"><li><a href="mailto:macando@espe.edu.ec" aria-label="Correo de Antonio Cando" title="macando@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Doctorado 2020 — Doctor en Ciencias de la Ingeniería, Pontificia Universidad Católica de Chile</span><span class="edu-line">Maestría 2001 — Magíster en Ciencias de la Ingeniería, esp. Ingeniería Estructural (MSc), Escuela Politécnica Nacional, Quito, Ecuador</span><span class="edu-line">Pregrado 1998 — Ingeniero Civil, especialización en Estructuras, Escuela Politécnica Nacional, Quito, Ecuador</span></p>
+            <p class="label">Logros</p>
+            <p>Magíster con calificación Suma Cum Laude (EPN, 2001). Reconocimiento a la labor investigativa 2020 (Vicerrectorado de Investigación, ESPE). Reconocimiento del Colegio de Ingenieros Civiles de México por el levantamiento de daños del sismo del 19 de septiembre de 2017.</p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:macando@espe.edu.ec">macando@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="maribel aldas materiales construcción resistencia materiales hormigón armado vulnerabilidad sísmica">
-          <h3>Maribel Aldas, Ph.D.</h3>
-          <p class="role">Directora de la Carrera de Ingeniería Civil de la Universidad de las Fuerzas Armadas ESPE</p>
-          <p class="label">Intereses</p>
-          <p>Materiales de construcción, resistencia de materiales y estructuras de hormigón armado.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Doctorado 2017 — Ph.D. en Ciencias de la Ingeniería (mención Estructuras), Pontificia Universidad Católica de Chile, Santiago, Chile</span><span class="edu-line">Maestría 2002 — M.Sc. en Ingeniería Civil, Universidad de las Fuerzas Armadas ESPE, Sangolquí, Ecuador</span><span class="edu-line">Pregrado 1988 — Ingeniera Civil, Escuela Politécnica Nacional, Quito, Ecuador</span></p>
-          <p class="label">Trayectoria</p>
-          <p>Profesora de Ingeniería Civil con más de 25 años de experiencia. Profesora de materiales de construcción, estructuras y evaluación de vulnerabilidad sísmica. Miembro activo del Grupo de Investigación en Estructuras y Construcciones (GIEC), ESPE.</p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:maaldas@espe.edu.ec">maaldas@espe.edu.ec</a></p>
+<article class="person" id="maribel-aldas" data-search="maribel aldas materiales construcción resistencia materiales hormigón armado vulnerabilidad sísmica">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">MA</span><img src="fotos/maribel-aldas.jpg" alt="Foto de Maribel Aldas" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Maribel Aldas, Ph.D.</button></h3>
+            <p class="role">Directora de la Carrera de Ingeniería Civil de la Universidad de las Fuerzas Armadas ESPE</p>
+            <p class="summary">Materiales de construcción, resistencia de materiales y estructuras de hormigón armado.</p>
+            <ul class="person-links"><li><a href="mailto:maaldas@espe.edu.ec" aria-label="Correo de Maribel Aldas" title="maaldas@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Doctorado 2017 — Ph.D. en Ciencias de la Ingeniería (mención Estructuras), Pontificia Universidad Católica de Chile, Santiago, Chile</span><span class="edu-line">Maestría 2002 — M.Sc. en Ingeniería Civil, Universidad de las Fuerzas Armadas ESPE, Sangolquí, Ecuador</span><span class="edu-line">Pregrado 1988 — Ingeniera Civil, Escuela Politécnica Nacional, Quito, Ecuador</span></p>
+            <p class="label">Trayectoria</p>
+            <p>Profesora de Ingeniería Civil con más de 25 años de experiencia. Profesora de materiales de construcción, estructuras y evaluación de vulnerabilidad sísmica. Miembro activo del Grupo de Investigación en Estructuras y Construcciones (GIEC), ESPE.</p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:maaldas@espe.edu.ec">maaldas@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="martha pazmiño proyectos ambiente bim construcciones inteligentes">
-          <h3>Martha Pazmiño, Ph.D.</h3>
-          <p class="role">Profesora de ingeniería estructural de la carrera de ingeniería civil</p>
-          <p class="label">Intereses</p>
-          <p>Proyectos, ambiente y BIM; construcciones inteligentes.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Doctorado 2019 — Ph.D. en Ingeniería Civil, Universidad Técnica de Lisboa, Lisboa, Portugal</span><span class="edu-line">Maestría 2008 — Magíster en Ingeniería Civil, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span><span class="edu-line">Pregrado 2002 — Ingeniera Civil, Escuela Politécnica Nacional, Quito, Ecuador</span></p>
-          <p class="label">Trayectoria</p>
-          <p>Investigadora de larga trayectoria en el GIEC. Colaboradora activa en proyectos de investigación del GIEC. Miembro del EERI (Earthquake Engineering Research Institute). Colaboradora del Consorcio de Universidades para la Investigación en Ingeniería Sísmica (CUREE).</p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:mjpazmino@espe.edu.ec">mjpazmino@espe.edu.ec</a></p>
+<article class="person" id="martha-pazmino" data-search="martha pazmiño proyectos ambiente bim construcciones inteligentes">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">MP</span><img src="fotos/martha-pazmino.jpg" alt="Foto de Martha Pazmiño" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Martha Pazmiño, Ph.D.</button></h3>
+            <p class="role">Profesora de ingeniería estructural de la carrera de ingeniería civil</p>
+            <p class="summary">Proyectos, ambiente y BIM; construcciones inteligentes.</p>
+            <ul class="person-links"><li><a href="mailto:mjpazmino@espe.edu.ec" aria-label="Correo de Martha Pazmiño" title="mjpazmino@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Doctorado 2019 — Ph.D. en Ingeniería Civil, Universidad Técnica de Lisboa, Lisboa, Portugal</span><span class="edu-line">Maestría 2008 — Magíster en Ingeniería Civil, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span><span class="edu-line">Pregrado 2002 — Ingeniera Civil, Escuela Politécnica Nacional, Quito, Ecuador</span></p>
+            <p class="label">Trayectoria</p>
+            <p>Investigadora de larga trayectoria en el GIEC. Colaboradora activa en proyectos de investigación del GIEC. Miembro del EERI (Earthquake Engineering Research Institute). Colaboradora del Consorcio de Universidades para la Investigación en Ingeniería Sísmica (CUREE).</p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:mjpazmino@espe.edu.ec">mjpazmino@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="hugo bonifaz diseño estructuras civiles suelos pavimentos hormigones laboratorio">
-          <h3>Hugo Bonifaz, M.Sc.</h3>
-          <p class="role">Jefe del Laboratorio de Suelos, Pavimentos y Hormigones del Departamento de Ciencias de la Tierra y la Construcción (ESPE)</p>
-          <p class="label">Intereses</p>
-          <p>Diseño de estructuras civiles.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Maestría 2015 — Magister en Sistemas de Gestión Ambiental, Universidad de las Fuerzas Armadas ESPE, Sangolquí, Ecuador</span><span class="edu-line">Pregrado 2002 — Ingeniero en Geotecnia, Escuela Politécnica Nacional, Quito, Ecuador</span></p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:hfbonifaz@espe.edu.ec">hfbonifaz@espe.edu.ec</a></p>
+<article class="person" id="hugo-bonifaz" data-search="hugo bonifaz diseño estructuras civiles suelos pavimentos hormigones laboratorio">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">HB</span><img src="fotos/hugo-bonifaz.jpg" alt="Foto de Hugo Bonifaz" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Hugo Bonifaz, M.Sc.</button></h3>
+            <p class="role">Jefe del Laboratorio de Suelos, Pavimentos y Hormigones del Departamento de Ciencias de la Tierra y la Construcción (ESPE)</p>
+            <p class="summary">Diseño de estructuras civiles.</p>
+            <ul class="person-links"><li><a href="mailto:hfbonifaz@espe.edu.ec" aria-label="Correo de Hugo Bonifaz" title="hfbonifaz@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Maestría 2015 — Magister en Sistemas de Gestión Ambiental, Universidad de las Fuerzas Armadas ESPE, Sangolquí, Ecuador</span><span class="edu-line">Pregrado 2002 — Ingeniero en Geotecnia, Escuela Politécnica Nacional, Quito, Ecuador</span></p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:hfbonifaz@espe.edu.ec">hfbonifaz@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="patricio chicaiza análisis estructural diseño hormigón armado">
-          <h3>Patricio Chicaiza, M.Sc.</h3>
-          <p class="role">Profesor e investigador del Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
-          <p class="label">Intereses</p>
-          <p>Análisis estructural; diseño de hormigón armado.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Maestría — M.Sc. en Ingeniería Civil / Estructuras, Universidad de las Fuerzas Armadas ESPE</span><span class="edu-line">Pregrado — Ingeniero Civil, Universidad de las Fuerzas Armadas ESPE</span></p>
-          <p class="label">Logros</p>
-          <p>Investigacion de impacto en seguridad estructural y diseño sísmico.</p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:jpchicaiza@espe.edu.ec">jpchicaiza@espe.edu.ec</a></p>
+<article class="person" id="patricio-chicaiza" data-search="patricio chicaiza análisis estructural diseño hormigón armado">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">PC</span><img src="fotos/patricio-chicaiza.jpg" alt="Foto de Patricio Chicaiza" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Patricio Chicaiza, M.Sc.</button></h3>
+            <p class="role">Profesor e investigador del Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
+            <p class="summary">Análisis estructural; diseño de hormigón armado.</p>
+            <ul class="person-links"><li><a href="mailto:jpchicaiza@espe.edu.ec" aria-label="Correo de Patricio Chicaiza" title="jpchicaiza@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Maestría — M.Sc. en Ingeniería Civil / Estructuras, Universidad de las Fuerzas Armadas ESPE</span><span class="edu-line">Pregrado — Ingeniero Civil, Universidad de las Fuerzas Armadas ESPE</span></p>
+            <p class="label">Logros</p>
+            <p>Investigacion de impacto en seguridad estructural y diseño sísmico.</p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:jpchicaiza@espe.edu.ec">jpchicaiza@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="michael rodríguez análisis estructural diseño hormigón armado">
-          <h3>Michael Rodríguez, M.Sc.</h3>
-          <p class="role">Profesor e investigador del Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
-          <p class="label">Intereses</p>
-          <p>Análisis estructural; diseño de hormigón armado.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Maestría 2021 — Máster en Ingeniería Estructural y Geotecnia, Pontificia Universidad Católica de Chile</span><span class="edu-line">Pregrado 2015 — Ingeniero Civil, Universidad de las Fuerzas Armadas ESPE, Sangolquí, Ecuador</span></p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:mjrodriguez9@espe.edu.ec">mjrodriguez9@espe.edu.ec</a></p>
+<article class="person" id="michael-rodriguez" data-search="michael rodríguez análisis estructural diseño hormigón armado">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">MR</span><img src="fotos/michael-rodriguez.jpg" alt="Foto de Michael Rodríguez" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Michael Rodríguez, M.Sc.</button></h3>
+            <p class="role">Profesor e investigador del Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
+            <p class="summary">Análisis estructural; diseño de hormigón armado.</p>
+            <ul class="person-links"><li><a href="mailto:mjrodriguez9@espe.edu.ec" aria-label="Correo de Michael Rodríguez" title="mjrodriguez9@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Maestría 2021 — Máster en Ingeniería Estructural y Geotecnia, Pontificia Universidad Católica de Chile</span><span class="edu-line">Pregrado 2015 — Ingeniero Civil, Universidad de las Fuerzas Armadas ESPE, Sangolquí, Ecuador</span></p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:mjrodriguez9@espe.edu.ec">mjrodriguez9@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="carlos proaño administración proyectos construcción materiales construcción">
-          <h3>Carlos Proaño, M.Sc.</h3>
-          <p class="role">Profesor e investigador del Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
-          <p class="label">Intereses</p>
-          <p>Administración de proyectos de construcción, Materiales de Construcción.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Maestría 2024 — Magíster en Administración de Proyectos de Construcción, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span><span class="edu-line">Pregrado 2017 — Ingeniero Civil, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span><span class="edu-line">Certificación en Prevención de Riesgos Laborales: Construcción y Obras Públicas (CAPAGLOB, 2023)</span></p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:ciproano@espe.edu.ec">ciproano@espe.edu.ec</a></p>
+<article class="person" id="carlos-proano" data-search="carlos proaño administración proyectos construcción materiales construcción">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">CP</span><img src="fotos/carlos-proano.jpg" alt="Foto de Carlos Proaño" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Carlos Proaño, M.Sc.</button></h3>
+            <p class="role">Profesor e investigador del Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
+            <p class="summary">Administración de proyectos de construcción, Materiales de Construcción.</p>
+            <ul class="person-links"><li><a href="mailto:ciproano@espe.edu.ec" aria-label="Correo de Carlos Proaño" title="ciproano@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Maestría 2024 — Magíster en Administración de Proyectos de Construcción, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span><span class="edu-line">Pregrado 2017 — Ingeniero Civil, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span><span class="edu-line">Certificación en Prevención de Riesgos Laborales: Construcción y Obras Públicas (CAPAGLOB, 2023)</span></p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:ciproano@espe.edu.ec">ciproano@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="henry ramos análisis diseño estructural edificaciones ingeniería sísmica hormigón armado">
-          <h3>Henry Ramos, M.Sc.</h3>
-          <p class="role">Profesor e investigador del Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
-          <p class="label">Intereses</p>
-          <p>Análisis y diseño estructural de edificaciones; ingeniería sísmica; hormigón armado.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Maestría — Magíster en Ingeniería Civil Mención en Estructuras, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span><span class="edu-line">Pregrado — Ingeniero Civil, Universidad Central del Ecuador</span></p>
-          <p class="label">Logros</p>
-          <p>Miembro del Comité Ecuatoriano de la Construcción (NEC). Miembro del Comité Técnico de Normalización INEN. Profesor universitario desde 2002.</p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:haramos2@espe.edu.ec">haramos2@espe.edu.ec</a></p>
+<article class="person" id="henry-ramos" data-search="henry ramos análisis diseño estructural edificaciones ingeniería sísmica hormigón armado">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">HR</span><img src="fotos/henry-ramos.jpg" alt="Foto de Henry Ramos" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Henry Ramos, M.Sc.</button></h3>
+            <p class="role">Profesor e investigador del Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
+            <p class="summary">Análisis y diseño estructural de edificaciones; ingeniería sísmica; hormigón armado.</p>
+            <ul class="person-links"><li><a href="mailto:haramos2@espe.edu.ec" aria-label="Correo de Henry Ramos" title="haramos2@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Maestría — Magíster en Ingeniería Civil Mención en Estructuras, Universidad de las Fuerzas Armadas ESPE, Quito, Ecuador</span><span class="edu-line">Pregrado — Ingeniero Civil, Universidad Central del Ecuador</span></p>
+            <p class="label">Logros</p>
+            <p>Miembro del Comité Ecuatoriano de la Construcción (NEC). Miembro del Comité Técnico de Normalización INEN. Profesor universitario desde 2002.</p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:haramos2@espe.edu.ec">haramos2@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="juan haro geotecnia mecánica suelos rocas interacción suelo estructura taludes cimentaciones hormigón laboratorio">
-          <h3>Juan Haro, Ing.</h3>
-          <p class="role">Analista de laboratorio de Suelos Pavimentos Hormigones</p>
-          <p class="label">Intereses</p>
-          <p>Geotecnia aplicada, mecánica de suelos y rocas, interacción suelo-estructura y evaluación de la estabilidad de taludes y cimentaciones. Diseño de mezclas asfálticas en caliente, diseño de hormigones, ensayos no destructivos en hormigón.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Pregrado — Ingeniero Civil, Universidad Internacional del Ecuador</span></p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:jfharo@espe.edu.ec">jfharo@espe.edu.ec</a></p>
+<article class="person" id="juan-haro" data-search="juan haro geotecnia mecánica suelos rocas interacción suelo estructura taludes cimentaciones hormigón laboratorio">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">JH</span><img src="fotos/juan-haro.jpg" alt="Foto de Juan Haro" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Juan Haro, Ing.</button></h3>
+            <p class="role">Analista de laboratorio de Suelos Pavimentos Hormigones</p>
+            <p class="summary">Geotecnia aplicada, mecánica de suelos y rocas, interacción suelo-estructura y evaluación de la estabilidad de taludes y cimentaciones. Diseño de mezclas asfálticas en caliente, diseño de hormigones, ensayos no destructivos en hormigón.</p>
+            <ul class="person-links"><li><a href="mailto:jfharo@espe.edu.ec" aria-label="Correo de Juan Haro" title="jfharo@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Pregrado — Ingeniero Civil, Universidad Internacional del Ecuador</span></p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:jfharo@espe.edu.ec">jfharo@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="mauricio guamán naranjo análisis estructural diseño hormigón armado desempeño sísmico">
-          <h3>Mauricio Guamán Naranjo, M.Sc.</h3>
-          <p class="role">Profesor e investigador del Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
-          <p class="label">Intereses</p>
-          <p>Análisis estructural; diseño de hormigón armado; evaluación del desempeño sísmico de estructuras de hormigón armado.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Doctorado (en curso) — Estudiante del ROSE Doctoral Programme in Earthquake Engineering, Scuola Universitaria Superiore IUSS Pavia, Italia</span><span class="edu-line">Maestría — Magíster en Ingeniería Estructural, Universidad de las Fuerzas Armadas - ESPE</span><span class="edu-line">Pregrado — Ingeniero Civil, Universidad de las Fuerzas Armadas - ESPE</span></p>
-          <p class="label">Logros</p>
-          <p>Investigador visitante en la Universidad de California, Berkeley (EE.UU.). Profesor invitado en la Universidad Autónoma de México (UNAM). Reconocimiento a la labor investigativa por el Vicerrectorado de Investigación (ESPE). Ponente en conferencias de alto nivel en América Latina y Europa.</p>
-          <p class="label">Publicaciones</p>
-          <p>2026 — <a href="https://link.springer.com/chapter/10.1007/978-3-032-19845-7_9">Analysis of the Behavior of HSS Column Connections and IPE Beams with Internal Continuity Plates Compared to Prequalified BFP Connections in Moment Frames Under Seismic Loads Using the Finite Element Method (FEM)</a>. Emerging Research in Intelligent Systems, CIT 2025.</p>
-          <p>2024 — <a href="https://www.mdpi.com/2075-5309/14/10/3158">Probabilistic Loss Assessment for the Typology of Non-Ductile Reinforced Concrete Structures with Flat Slabs, Embedded Beams, and Unreinforced Infill Masonry</a>. Buildings 14(10), 3158.</p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:mguaman3@espe.edu.ec">mguaman3@espe.edu.ec</a></p>
+<article class="person" id="mauricio-guaman-naranjo" data-search="mauricio guamán naranjo análisis estructural diseño hormigón armado desempeño sísmico">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">MN</span><img src="fotos/mauricio-guaman-naranjo.jpg" alt="Foto de Mauricio Guamán Naranjo" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Mauricio Guamán Naranjo, M.Sc.</button></h3>
+            <p class="role">Profesor e investigador del Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
+            <p class="summary">Análisis estructural; diseño de hormigón armado; evaluación del desempeño sísmico de estructuras de hormigón armado.</p>
+            <ul class="person-links"><li><a href="mailto:mguaman3@espe.edu.ec" aria-label="Correo de Mauricio Guamán Naranjo" title="mguaman3@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Doctorado (en curso) — Estudiante del ROSE Doctoral Programme in Earthquake Engineering, Scuola Universitaria Superiore IUSS Pavia, Italia</span><span class="edu-line">Maestría — Magíster en Ingeniería Estructural, Universidad de las Fuerzas Armadas - ESPE</span><span class="edu-line">Pregrado — Ingeniero Civil, Universidad de las Fuerzas Armadas - ESPE</span></p>
+            <p class="label">Logros</p>
+            <p>Investigador visitante en la Universidad de California, Berkeley (EE.UU.). Profesor invitado en la Universidad Autónoma de México (UNAM). Reconocimiento a la labor investigativa por el Vicerrectorado de Investigación (ESPE). Ponente en conferencias de alto nivel en América Latina y Europa.</p>
+            <p class="label">Publicaciones</p>
+            <p>2026 — <a href="https://link.springer.com/chapter/10.1007/978-3-032-19845-7_9">Analysis of the Behavior of HSS Column Connections and IPE Beams with Internal Continuity Plates Compared to Prequalified BFP Connections in Moment Frames Under Seismic Loads Using the Finite Element Method (FEM)</a>. Emerging Research in Intelligent Systems, CIT 2025.</p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:mguaman3@espe.edu.ec">mguaman3@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="ricardo durán concretos aligerados polímeros reciclados nanoaditivos">
-          <h3>Ricardo Durán, Mgtr.</h3>
-          <p class="role">Investigador del GIEC, Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
-          <p class="label">Intereses</p>
-          <p>Concretos aligerados: resistencia a compresión y peso volumétrico de bloques de concreto con polímeros reciclados y nanoaditivos.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Maestría — Magíster en Sistemas de Gestión Ambiental, Universidad de las Fuerzas Armadas ESPE</span><span class="edu-line">Pregrado — Ingeniero Civil, Universidad de las Fuerzas Armadas ESPE</span></p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:jrduran@espe.edu.ec">jrduran@espe.edu.ec</a></p>
+<article class="person" id="ricardo-duran" data-search="ricardo durán concretos aligerados polímeros reciclados nanoaditivos">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">RD</span><img src="fotos/ricardo-duran.jpg" alt="Foto de Ricardo Durán" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Ricardo Durán, Mgtr.</button></h3>
+            <p class="role">Investigador del GIEC, Departamento de Ciencias de la Tierra y Construcción (ESPE)</p>
+            <p class="summary">Concretos aligerados: resistencia a compresión y peso volumétrico de bloques de concreto con polímeros reciclados y nanoaditivos.</p>
+            <ul class="person-links"><li><a href="mailto:jrduran@espe.edu.ec" aria-label="Correo de Ricardo Durán" title="jrduran@espe.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Maestría — Magíster en Sistemas de Gestión Ambiental, Universidad de las Fuerzas Armadas ESPE</span><span class="edu-line">Pregrado — Ingeniero Civil, Universidad de las Fuerzas Armadas ESPE</span></p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:jrduran@espe.edu.ec">jrduran@espe.edu.ec</a></p>
+          </div>
         </article>
-<article class="person" data-search="fabiana cunalata vulnerabilidad sísmica análisis estructural ingeniería sismorresistente riesgo sísmico gestión riesgo desastres">
-          <h3>Fabiana Cunalata, M.Sc.</h3>
-          <p class="role">Rol actual no indicado en la fuente.</p>
-          <p class="label">Intereses</p>
-          <p>Evaluación de vulnerabilidad sísmica, análisis estructural avanzado, ingeniería sismorresistente y estudio del riesgo sísmico en edificación, gestión de riesgo de desastres.</p>
-          <p class="label">Formación</p>
-          <p><span class="edu-line">Maestría — Magíster (M.Sc.) de Investigación en Ingeniería Civil (mención Estructuras), Universidad de las Fuerzas Armadas ESPE; Magíster (Mg) en Gestión de Riesgos (mención en Manejo de la Respuesta a Desastres), Universidad Internacional SEK</span><span class="edu-line">Pregrado — Ingeniera Civil, Universidad Técnica de Ambato</span></p>
-          <p class="label">Logros</p>
-          <p>Titulada de Pregrado como Ingeniera Civil por la Universidad Técnica de Ambato, Magíster (M.Sc.) de Investigación en Ingeniería Civil (mención Estructuras) por la Universidad de las Fuerzas Armadas ESPE y Magíster (Mg) en Gestión de Riesgos por la Universidad Internacional SEK. Investigadora participante en proyectos sobre riesgo y desempeño sísmico en infraestructura del Ecuador. Estudiante destacada en investigación (Universidad de las Fuerzas Armadas ESPE) y Mejor Egresada de Ingeniería Civil (Universidad Técnica de Ambato).</p>
-          <p class="label">Contacto</p>
-          <p><a href="mailto:fcunalata2@indoamerica.edu.ec">fcunalata2@indoamerica.edu.ec</a></p>
+<article class="person" id="fabiana-cunalata" data-search="fabiana cunalata vulnerabilidad sísmica análisis estructural ingeniería sismorresistente riesgo sísmico gestión riesgo desastres">
+          <div class="person-photo"><span class="person-initials" aria-hidden="true">FC</span><img src="fotos/fabiana-cunalata.jpg" alt="Foto de Fabiana Cunalata" loading="lazy" onerror="this.remove()"></div>
+          <div class="person-body">
+            <h3><button class="person-open" type="button" aria-haspopup="dialog">Fabiana Cunalata, M.Sc.</button></h3>
+            <p class="role">Rol actual no indicado en la fuente.</p>
+            <p class="summary">Evaluación de vulnerabilidad sísmica, análisis estructural avanzado, ingeniería sismorresistente y estudio del riesgo sísmico en edificación, gestión de riesgo de desastres.</p>
+            <ul class="person-links"><li><a href="mailto:fcunalata2@indoamerica.edu.ec" aria-label="Correo de Fabiana Cunalata" title="fcunalata2@indoamerica.edu.ec"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+          <div class="person-detail" hidden>
+            <p class="label">Formación</p>
+            <p><span class="edu-line">Maestría — Magíster (M.Sc.) de Investigación en Ingeniería Civil (mención Estructuras), Universidad de las Fuerzas Armadas ESPE; Magíster (Mg) en Gestión de Riesgos (mención en Manejo de la Respuesta a Desastres), Universidad Internacional SEK</span><span class="edu-line">Pregrado — Ingeniera Civil, Universidad Técnica de Ambato</span></p>
+            <p class="label">Logros</p>
+            <p>Titulada de Pregrado como Ingeniera Civil por la Universidad Técnica de Ambato, Magíster (M.Sc.) de Investigación en Ingeniería Civil (mención Estructuras) por la Universidad de las Fuerzas Armadas ESPE y Magíster (Mg) en Gestión de Riesgos por la Universidad Internacional SEK. Investigadora participante en proyectos sobre riesgo y desempeño sísmico en infraestructura del Ecuador. Estudiante destacada en investigación (Universidad de las Fuerzas Armadas ESPE) y Mejor Egresada de Ingeniería Civil (Universidad Técnica de Ambato).</p>
+            <p class="label">Contacto</p>
+            <p><a href="mailto:fcunalata2@indoamerica.edu.ec">fcunalata2@indoamerica.edu.ec</a></p>
+          </div>
         </article>
       </div>
 <p class="note"><strong>Nota sobre ORCID:</strong> en la fuente, el ORCID 0000-0001-8981-6345 aparece repetido para Martha Pazmiño, Patricio Chicaiza y Henry Ramos. Por eso no se muestra ORCID para ellos en esta página: es necesario verificar el ORCID correcto de cada uno antes de publicarlo. Solo se muestran los ORCID distintos y verificables en la fuente: Ana Gabriela Haro (0000-0002-6415-4653) y Pablo Caiza (0000-0003-1254-0867).</p>
     </div>
   </section>
 
+  <div class="container">
+    <nav class="pager" aria-label="Más en Personas">
+      <a class="pager-card next" href="alumni.html" rel="next"><span class="pager-icon"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1.5 9 12 14l8-3.8V16h1.6V9z" fill="currentColor"/><path d="M5.5 12.2V16c0 1.9 3 3.5 6.5 3.5s6.5-1.6 6.5-3.5v-3.8L12 15.3z" fill="currentColor"/></svg></span><span class="pager-text"><span class="pager-title">Alumni</span><span class="pager-desc">Exestudiantes de grado y posgrado</span></span><svg class="pager-arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+  </div>
+
+  <dialog class="person-dialog" id="person-dialog" aria-labelledby="dlg-name">
+    <button class="dlg-close" type="button" aria-label="Cerrar">×</button>
+    <div class="dlg-head"><div class="person-photo dlg-photo"></div><div><h3 id="dlg-name"></h3><p class="role"></p></div></div>
+    <div class="dlg-body"></div>
+  </dialog>
 </main>
 <footer>
   <div class="container">
@@ -329,24 +447,35 @@
 </script>
 <script>
 (function(){
-  var input = document.getElementById('buscar-personas');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#lista-personas .person'));
-  var count = document.getElementById('contador-personas');
-  var empty = document.getElementById('sin-resultados');
-  function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
-  function filter(){
-    var q = norm(input.value.trim());
-    var shown = 0;
-    cards.forEach(function(card){
-      var hay = norm(card.getAttribute('data-search') + ' ' + card.textContent);
-      var ok = !q || hay.indexOf(q) !== -1;
-      card.hidden = !ok;
-      if(ok) shown++;
-    });
-    count.textContent = 'Mostrando ' + shown + ' de ' + cards.length + ' personas';
-    empty.hidden = shown !== 0;
+  var li=document.querySelector('nav .has-sub'); if(!li) return;
+  var btn=li.querySelector('.sub-toggle');
+  function set(open){ li.classList.toggle('open',open); btn.setAttribute('aria-expanded',open); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); set(!li.classList.contains('open')); });
+  document.addEventListener('click',function(e){ if(!li.contains(e.target)) set(false); });
+  li.addEventListener('keydown',function(e){ if(e.key==='Escape'){ set(false); btn.focus(); } });
+  li.addEventListener('focusout',function(e){ if(!li.contains(e.relatedTarget)) set(false); });
+  li.querySelectorAll('.sub a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+})();
+</script>
+<script>
+(function(){
+  var dlg=document.getElementById('person-dialog'); if(!dlg||!dlg.showModal) return;
+  var nameEl=dlg.querySelector('#dlg-name'),roleEl=dlg.querySelector('.role'),photo=dlg.querySelector('.dlg-photo'),body=dlg.querySelector('.dlg-body'),opener=null;
+  function open(card){
+    nameEl.textContent=card.querySelector('.person-open').textContent;
+    roleEl.textContent=card.querySelector('.role').textContent;
+    photo.innerHTML=card.querySelector('.person-photo').innerHTML;
+    body.innerHTML='<p class="label">Intereses</p><p>'+card.querySelector('.summary').innerHTML+'</p>'+card.querySelector('.person-detail').innerHTML;
+    dlg.showModal();
+    if(location.hash!=='#'+card.id) history.replaceState(null,'','#'+card.id);
   }
-  input.addEventListener('input', filter);
+  document.querySelectorAll('.person-open').forEach(function(b){
+    b.addEventListener('click',function(){ opener=b; open(b.closest('.person')); });
+  });
+  dlg.querySelector('.dlg-close').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  dlg.addEventListener('close',function(){ history.replaceState(null,'',location.pathname+location.search); if(opener) opener.focus(); });
+  if(location.hash){ var c=document.getElementById(location.hash.slice(1)); if(c&&c.classList.contains('person')) open(c); }
 })();
 </script>
 </body>
