@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -271,6 +271,9 @@
           <p><span class="edu-line">Doctorado (en curso) — Estudiante del ROSE Doctoral Programme in Earthquake Engineering, Scuola Universitaria Superiore IUSS Pavia, Italia</span><span class="edu-line">Maestría — Magíster en Ingeniería Estructural, Universidad de las Fuerzas Armadas - ESPE</span><span class="edu-line">Pregrado — Ingeniero Civil, Universidad de las Fuerzas Armadas - ESPE</span></p>
           <p class="label">Logros</p>
           <p>Investigador visitante en la Universidad de California, Berkeley (EE.UU.). Profesor invitado en la Universidad Autónoma de México (UNAM). Reconocimiento a la labor investigativa por el Vicerrectorado de Investigación (ESPE). Ponente en conferencias de alto nivel en América Latina y Europa.</p>
+          <p class="label">Publicaciones</p>
+          <p>2026 — <a href="https://link.springer.com/chapter/10.1007/978-3-032-19845-7_9">Analysis of the Behavior of HSS Column Connections and IPE Beams with Internal Continuity Plates Compared to Prequalified BFP Connections in Moment Frames Under Seismic Loads Using the Finite Element Method (FEM)</a>. Emerging Research in Intelligent Systems, CIT 2025.</p>
+          <p>2024 — <a href="https://www.mdpi.com/2075-5309/14/10/3158">Probabilistic Loss Assessment for the Typology of Non-Ductile Reinforced Concrete Structures with Flat Slabs, Embedded Beams, and Unreinforced Infill Masonry</a>. Buildings 14(10), 3158.</p>
           <p class="label">Contacto</p>
           <p><a href="mailto:mguaman3@espe.edu.ec">mguaman3@espe.edu.ec</a></p>
         </article>
@@ -313,13 +316,13 @@
   var root = document.documentElement;
   var moonIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
   var sunIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-  try { var saved = localStorage.getItem('giec-theme'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
+  try { var saved = localStorage.getItem('giec-theme-v3'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
   function setIcon(theme){ toggle.innerHTML = theme === 'dark' ? sunIcon : moonIcon; }
   setIcon(root.getAttribute('data-theme'));
   toggle.addEventListener('click', function(){
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    try { localStorage.setItem('giec-theme', next); } catch (e) {}
+    try { localStorage.setItem('giec-theme-v3', next); } catch (e) {}
     setIcon(next);
   });
 })();
