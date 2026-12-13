@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -130,13 +130,15 @@
   <section aria-labelledby="titulo-publicaciones">
     <div class="container">
       <h2 id="titulo-publicaciones">Publicaciones</h2>
-      <p class="lede">Lista sin duplicados, construida solo con las publicaciones de la fuente. Cuando un mismo título aparece atribuido a varias personas, se lista una sola vez, con todas las personas a las que se atribuyó. Los títulos se conservan en su idioma original. Cuando la fuente da años distintos para el mismo título, se indican ambos años.</p>
+      <p class="lede">Lista sin duplicados. Las dos publicaciones de Mauricio Guamán-Naranjo de 2026 y 2024 fueron añadidas por él el 2026-12-11, con enlace y DOI verificados; el resto proviene de la fuente Canva. Mauricio fue quitado de la entrada «Diseño de una estructura…» de Revista Politécnica, porque en el Canva aparecía con el mismo título en 2019 y en 2025 sin DOI ni enlace verificable, y él aportó en su lugar sus dos publicaciones verificadas; esa entrada queda solo con Michael Rodríguez (2023), como estaba en el Canva. Cuando un mismo título aparece atribuido a varias personas, se lista una sola vez, con todas las personas a las que se atribuyó. Los títulos se conservan en su idioma original. Cuando la fuente da años distintos para el mismo título, se indican ambos años.</p>
       <div class="pubs-grid">
+<article class="pub-card"><span class="pub-date">2026</span><h3><a href="https://link.springer.com/chapter/10.1007/978-3-032-19845-7_9">Analysis of the Behavior of HSS Column Connections and IPE Beams with Internal Continuity Plates Compared to Prequalified BFP Connections in Moment Frames Under Seismic Loads Using the Finite Element Method (FEM)</a></h3><p>Emerging Research in Intelligent Systems, CIT 2025, Lecture Notes in Networks and Systems, vol. 1880. Springer. DOI: 10.1007/978-3-032-19845-7_9</p><p class="authors">Sánchez, Manuel; Guamán, Mauricio</p></article>
 <article class="pub-card"><span class="pub-date">2026</span><h3>Analytical and empirical loss functions for buildings under an Earthquake</h3><p>In Proceedings of the 16th International Conference on Earthquake Engineering.</p><p class="authors">Antonio Cando</p></article>
 <article class="pub-card"><span class="pub-date">2025</span><h3>La Simulación como estrategia de aprendizaje en gestión de riesgos</h3><p>Revista REDER.</p><p class="authors">Fabiana Cunalata</p></article>
 <article class="pub-card"><span class="pub-date">2024</span><h3>A Method for Predicting the Probability of Failure of Tall Buildings Under Earthquakes</h3><p>In: Proceedings of the 16th International Conference on Earthquake Engineering.</p><p class="authors">Antonio Cando</p></article>
+<article class="pub-card"><span class="pub-date">2024</span><h3><a href="https://www.mdpi.com/2075-5309/14/10/3158">Probabilistic Loss Assessment for the Typology of Non-Ductile Reinforced Concrete Structures with Flat Slabs, Embedded Beams, and Unreinforced Infill Masonry</a></h3><p>Buildings 14(10), 3158.</p><p class="authors">Guamán-Naranjo, Mauricio; Poveda-Hinojosa, José; Haro-Báez, Ana Gabriela</p></article>
 <article class="pub-card"><span class="pub-date">2023</span><h3>A new method for estimating structural parameters of a building's mathematical model from earthquake response</h3><p>In: Proceedings of the 17th World Conference on Earthquake Engineering, 17WCEE.</p><p class="authors">Antonio Cando</p></article>
-<article class="pub-card"><span class="pub-date">2023 / 2019 / 2025</span><h3>Diseño de una estructura de edificación con hormigón armado y muros de corte</h3><p>Revista Politécnica.</p><p class="authors">Michael Rodríguez (2023); Mauricio Guamán Naranjo (2019 y 2025)</p></article>
+<article class="pub-card"><span class="pub-date">2023</span><h3>Diseño de una estructura de edificación con hormigón armado y muros de corte</h3><p>Revista Politécnica.</p><p class="authors">Michael Rodríguez</p></article>
 <article class="pub-card"><span class="pub-date">2022</span><h3>Evaluación de la vulnerabilidad sísmica de edificaciones mediante el método de análisis de vulnerabilidad sísmica</h3><p>Revista Politécnica.</p><p class="authors">Patricio Chicaiza; Michael Rodríguez; Henry Ramos</p></article>
 <article class="pub-card"><span class="pub-date">2022</span><h3>Estado del Arte de Estudios de Vulnerabilidad Sísmica en Ecuador (con P. Caiza)</h3><p>Revista Politécnica.</p><p class="authors">Fabiana Cunalata</p></article>
 <article class="pub-card"><span class="pub-date">2022</span><h3>Evaluation of the seismic vulnerability of the Huachi Chico parish in Ecuador</h3><p>Applied Technologies 4th International Conference.</p><p class="authors">Fabiana Cunalata</p></article>
@@ -165,13 +167,13 @@
   var root = document.documentElement;
   var moonIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
   var sunIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-  try { var saved = localStorage.getItem('giec-theme'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
+  try { var saved = localStorage.getItem('giec-theme-v3'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
   function setIcon(theme){ toggle.innerHTML = theme === 'dark' ? sunIcon : moonIcon; }
   setIcon(root.getAttribute('data-theme'));
   toggle.addEventListener('click', function(){
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    try { localStorage.setItem('giec-theme', next); } catch (e) {}
+    try { localStorage.setItem('giec-theme-v3', next); } catch (e) {}
     setIcon(next);
   });
 })();
